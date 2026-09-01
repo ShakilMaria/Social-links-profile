@@ -1,25 +1,26 @@
-/* Google Font */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
 
 /* =========================
 CSS Variables
 ========================= */
-:root {
---color-green: hsl(75, 94%, 57%);
---color-white: hsl(0, 0%, 100%);
---color-grey: hsl(0, 0%, 20%);
---color-dark-grey: hsl(0, 0%, 12%);
---color-off-black: hsl(0, 0%, 8%);
 
---font-family: "Inter", sans-serif;
+:root {
+--green: hsl(75, 94%, 57%);
+--white: hsl(0, 0%, 100%);
+--grey: hsl(0, 0%, 20%);
+--dark-grey: hsl(0, 0%, 12%);
+--black: hsl(0, 0%, 8%);
+
+--font: "Inter", sans-serif;
 
 --radius: 0.75rem;
---transition-speed: 0.4s;
+--transition: 0.3s ease;
 }
 
 /* =========================
-Reset
+CSS Reset
 ========================= */
+
 *,
 *::before,
 *::after {
@@ -31,48 +32,57 @@ h1,
 p,
 ul {
 margin: 0;
+padding: 0;
 }
 
 /* =========================
 Body
 ========================= */
+
 body {
 min-height: 100vh;
 
-display: grid;
-place-items: center;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
 
-background-color: var(--color-off-black);
-color: var(--color-white);
+padding: 1rem;
 
-font-family: var(--font-family);
+background-color: var(--black);
+
+font-family: var(--font);
+color: var(--white);
 }
 
 /* =========================
 Profile Card
 ========================= */
+
 .profile {
-width: min(90%, 20rem);
+width: min(100%, 24rem);
 
-padding: clamp(1.5rem, 5vw, 2rem);
+padding: clamp(1.5rem, 5vw, 2.5rem);
 
-text-align: center;
-
-background-color: var(--color-dark-grey);
+background-color: var(--dark-grey);
 
 border-radius: var(--radius);
+
+text-align: center;
 }
 
 /* =========================
 Profile Image
 ========================= */
+
 .profile img {
 width: 5.5rem;
+
 aspect-ratio: 1;
 
-border-radius: 50%;
-
 object-fit: cover;
+
+border-radius: 50%;
 
 margin-block-end: 1.5rem;
 }
@@ -80,8 +90,10 @@ margin-block-end: 1.5rem;
 /* =========================
 Name
 ========================= */
-.profile h1 {
+
+.name {
 font-size: 1.5rem;
+
 font-weight: 600;
 
 margin-block-end: 0.5rem;
@@ -90,10 +102,12 @@ margin-block-end: 0.5rem;
 /* =========================
 Location
 ========================= */
+
 .location {
-color: var(--color-green);
+color: var(--green);
 
 font-size: 0.875rem;
+
 font-weight: 700;
 
 margin-block-end: 1.5rem;
@@ -102,6 +116,7 @@ margin-block-end: 1.5rem;
 /* =========================
 Bio
 ========================= */
+
 .bio {
 font-size: 0.875rem;
 
@@ -111,10 +126,9 @@ margin-block-end: 1.5rem;
 /* =========================
 Social Links
 ========================= */
+
 .social ul {
 list-style: none;
-
-padding: 0;
 
 display: grid;
 
@@ -125,40 +139,66 @@ gap: 1rem;
 display: block;
 
 padding-block: 0.875rem;
+padding-inline: 1rem;
+
+background-color: var(--grey);
 
 border-radius: 0.5rem;
 
-background-color: var(--color-grey);
-color: var(--color-white);
+color: var(--white);
 
 text-decoration: none;
 
 font-size: 0.875rem;
+
 font-weight: 700;
 
 transition:
-background-color var(--transition-speed),
-color var(--transition-speed);
+background-color var(--transition),
+color var(--transition);
 }
+
+/* Hover & Keyboard Focus */
 
 .social a:hover,
 .social a:focus-visible {
-background-color: var(--color-green);
-color: var(--color-off-black);
+background-color: var(--green);
+
+color: var(--black);
+}
+
+/* =========================
+Attribution
+========================= */
+
+.attribution {
+position: fixed;
+
+inset-block-end: 1rem;
+
+font-size: 0.6875rem;
+
+text-align: center;
+}
+
+.attribution a {
+color: var(--green);
 }
 
 /* =========================
 Accessibility
 Reduced Motion
 ========================= */
+
 @media (prefers-reduced-motion: reduce) {
 
 *,
 *::before,
 *::after {
 animation-duration: 0.01ms !important;
-animation-iteration-count: 1 !important;
 
+
+animation-iteration-count: 1 !important;
 
 transition-duration: 0.01ms !important;
 
@@ -170,21 +210,13 @@ scroll-behavior: auto !important;
 }
 
 /* =========================
-Attribution
+Small Mobile Devices
 ========================= */
-.attribution {
-position: fixed;
 
-inset-block-end: 1rem;
-inset-inline: 0;
+@media (max-width: 23.4375rem) {
 
-text-align: center;
-
-font-size: 0.6875rem;
-
-color: var(--color-white);
+.profile {
+padding: 1.5rem;
 }
 
-.attribution a {
-color: var(--color-green);
 }
